@@ -9,6 +9,7 @@ window.N3O_RELEASES = [
     type: 'Singel',
     date: '2026-08-01',
     cover: 'assets/covers/fajny-den.jpg',
+    coverSmall: 'assets/covers/fajny-den-256.jpg',
     links: {
       spotify: 'https://open.spotify.com/track/2QeV0WAC0dLWMyWxdA8Nq9',
       apple: 'https://music.apple.com/sk/album/fajn%C3%BD-de%C5%88-single/6802397857',
@@ -26,6 +27,7 @@ window.N3O_RELEASES = [
     type: 'Album',
     date: '2019-08-09',
     cover: 'assets/covers/v-pohybe.jpg',
+    coverSmall: 'assets/covers/v-pohybe-256.jpg',
     links: {
       spotify: 'https://open.spotify.com/album/1BSWAfxgeM2b8MdhoAePQm',
       apple: 'https://music.apple.com/sk/album/v-pohybe/1477886973',
@@ -55,6 +57,7 @@ window.N3O_RELEASES = [
     type: 'Album',
     date: '2014-10-18',
     cover: 'assets/covers/vnimaj-to-svetlo.jpg',
+    coverSmall: 'assets/covers/vnimaj-to-svetlo-256.jpg',
     links: {
       spotify: 'https://open.spotify.com/playlist/3LN5WrXfudtRX6bO3xlany',
       apple: 'https://music.apple.com/sk/album/vn%C3%ADmaj-to-svetlo/931437787',

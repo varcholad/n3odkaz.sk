@@ -237,7 +237,7 @@
     b.type = 'button';
     b.className = 'release-btn';
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `<img src="${r.cover}" alt="" width="48" height="48" loading="lazy">
+    b.innerHTML = `<img src="${r.coverSmall || r.cover}" alt="" width="48" height="48" loading="lazy">
       <span><span class="release-btn__title"></span><span class="release-btn__meta"></span></span>`;
     b.querySelector('.release-btn__title').textContent = r.title;
     b.querySelector('.release-btn__meta').textContent = `${r.type} · ${year(r.date)}`;
@@ -307,7 +307,7 @@
       if (ti >= r.tracks.length) break;
       let el = records.get(ti);
       if (!el) {
-        el = makeRecord(r.cover);
+        el = makeRecord(r.coverSmall || r.cover);
         placeRecord(el, animate ? pos + 1 : pos);
         el.style.opacity = '0';
         stage.appendChild(el);
