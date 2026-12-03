@@ -73,7 +73,7 @@
    slogan "Muzika pre Teba" (no accented letters). */
 @font-face {
   font-family: "Fatboy Slim BLTC";
-  src: url("assets/fonts/fatboy-slim-bltc.ttf") format("truetype");
+  src: url("assets/fonts/fatboy-slim-bltc.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
