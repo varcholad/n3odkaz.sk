@@ -1,0 +1,14 @@
+# Source material – not part of the website (includes a saved Facebook page)
+podklady grafika/
+# Verification screenshots and working files
+screenshots/
+reference/
+starastranka.txt
+claude.md
+CLAUDE.md
+# Raw icon sources (the site uses an inline SVG sprite)
+assets/icons/
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
