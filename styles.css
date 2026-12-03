@@ -975,9 +975,14 @@ ul, ol { margin: 0; padding: 0; }
   background: var(--color-surface);
   overflow: hidden;
 }
-/* Bandsintown "Track" button has low-contrast styling; the band links its socials elsewhere */
-.concerts__bit .bit-track-button,
-.concerts__bit .bit-follow-section-wrapper { display: none !important; }
+/* Bandsintown "Track" button: the widget's default styling fails contrast on our dark
+   background, so give it the site's gold button colours (8.2:1). */
+.concerts__bit .bit-track-button {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+}
+.concerts__bit .bit-track-button:hover { background-color: var(--color-accent-hover) !important; }
 
 .gigs__title {
   margin: var(--space-6) 0 var(--space-3);

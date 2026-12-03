@@ -396,8 +396,15 @@
           <a class="btn btn--secondary" href="https://www.facebook.com/N3Omuzika/events" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Udalosti na Facebooku</a>
         </div>
         <div class="concerts__bit">
+          <!-- TODO: Bandsintown artist ID od majiteľa -->
+          <!-- The widget passes data-artist-name straight to the Bandsintown API (/V3.1/artists/{value}),
+               which accepts "id_<artist ID>" as well as a name. Using the ID avoids namesakes
+               (there is also a Czech/Slovak dubstep act called N3O).
+               2971148 = the artist the name "N3O" currently resolves to on rest.bandsintown.com;
+               its profile links to facebook.com/N3Odkaz, instagram.com/n3odkaz and n3o.sk.
+               Owner: confirm this ID in Bandsintown for Artists, then delete the TODO. -->
           <a class="bit-widget-initializer"
-             data-artist-name="N3O"
+             data-artist-name="id_2971148"
              data-background-color="transparent"
              data-text-color="#efe8d6"
              data-link-color="#c9a24c"
@@ -408,7 +415,7 @@
              data-display-past-dates="false"
              data-display-limit="10"
              data-display-play-my-city="false"
-             data-display-track-button="false"
+             data-display-track-button="true"
              data-display-logo="false"
              data-language="sk">N3O na Bandsintown</a>
         </div>
