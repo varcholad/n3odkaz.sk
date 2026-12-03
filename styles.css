@@ -993,7 +993,24 @@ ul, ol { margin: 0; padding: 0; }
   text-transform: uppercase;
   color: var(--color-olive-text);
 }
-.gigs__empty { color: var(--color-text); font-size: 1.125rem; }
+.gigs__empty {
+  padding: var(--space-4) 0 var(--space-4) var(--space-4);
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-text-muted);
+}
+.gigs__empty p { margin: 0 0 var(--space-2); }
+.gigs__cta-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.gigs__cta-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
 .gigs { list-style: none; margin-bottom: var(--space-6); border-top: 1px solid var(--color-border); }
 .gig {
   display: grid;
