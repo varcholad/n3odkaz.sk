@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.n3odkaz.sk/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://www.n3odkaz.sk/assets/img/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.n3odkaz.sk/assets/gallery/uprising-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.n3odkaz.sk/assets/gallery/kapela-pivnica-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.n3odkaz.sk/assets/gallery/zostava-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.n3odkaz.sk/assets/covers/fajny-den.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.n3odkaz.sk/assets/covers/v-pohybe.jpg</image:loc></image:image>
+  </url>
+</urlset>

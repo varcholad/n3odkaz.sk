@@ -717,8 +717,8 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- Videos ---------- */
 .videos { display: grid; gap: var(--space-7) var(--space-6); }
-@media (min-width: 48em) { .videos { grid-template-columns: 1fr 1fr; } .video--feature { grid-column: 1 / -1; } }
-@media (min-width: 64em) { .videos { grid-template-columns: repeat(3, 1fr); } .video--feature { grid-column: auto; } }
+@media (min-width: 48em) { .videos { grid-template-columns: 1fr 1fr; } .video--last { grid-column: 1 / -1; } }
+@media (min-width: 64em) { .videos { grid-template-columns: repeat(3, 1fr); } .video--last { grid-column: auto; } }
 .video { margin: 0; }
 .video__frame {
   position: relative;

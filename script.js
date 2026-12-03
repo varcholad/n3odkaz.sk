@@ -145,6 +145,28 @@
     dialog.addEventListener('close', () => galleryLinks[current].focus());
   }
 
+  /* ---------- Bandsintown widget: load its script only when concerts come near ---------- */
+  const concerts = document.getElementById('koncerty');
+  if (concerts) {
+    const loadBit = () => {
+      if (document.querySelector('script[data-bit]')) return;
+      const s = document.createElement('script');
+      s.src = 'https://widget.bandsintown.com/main.min.js';
+      s.charset = 'utf-8';
+      s.async = true;
+      s.dataset.bit = '';
+      document.body.appendChild(s);
+    };
+    if ('IntersectionObserver' in window) {
+      const bitIo = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { loadBit(); bitIo.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      bitIo.observe(concerts);
+    } else {
+      loadBit();
+    }
+  }
+
   /* ---------- Contact form (Formspree, no page reload) ---------- */
   const form = document.querySelector('[data-form]');
   if (form && window.fetch) {
@@ -332,7 +354,7 @@
       title: t.title,
       artist: r.artist,
       album: r.title,
-      artwork: [{ src: r.cover, sizes: '1200x1200', type: 'image/jpeg' }],
+      artwork: [{ src: r.cover, sizes: '700x700', type: 'image/jpeg' }],
     });
   }
 
