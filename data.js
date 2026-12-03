@@ -10,7 +10,7 @@ window.N3O_RELEASES = [
     date: '2026-08-01',
     cover: 'assets/covers/fajny-den.jpg',
     links: {
-      spotify: 'https://open.spotify.com/artist/3KszvdpBWXY6eT0gAk2Ckx',
+      spotify: 'https://open.spotify.com/track/2QeV0WAC0dLWMyWxdA8Nq9',
       apple: 'https://music.apple.com/sk/album/fajn%C3%BD-de%C5%88-single/6802397857',
       deezer: 'https://www.deezer.com/album/1056421212',
       youtube: 'https://www.youtube.com/watch?v=tODRWxyA9PE'
