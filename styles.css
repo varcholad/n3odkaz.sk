@@ -758,8 +758,13 @@ ul, ol { margin: 0; padding: 0; }
   color: var(--color-accent);
   margin-bottom: var(--space-3);
 }
-.release__desc { color: var(--color-text-muted); font-size: 1rem; }
 .release__actions { margin-top: auto; padding-top: var(--space-2); }
+/* Line up cover, meta, title, button and links across a row of releases,
+   so "Prehrať" and "Playlist na YouTube" sit at the same height */
+@supports (grid-template-rows: subgrid) {
+  .release { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+  .release__actions { margin-top: 0; align-self: start; }
+}
 .release__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-2) 0 0; }
 .release__links a {
   display: inline-flex;
