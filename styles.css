@@ -1056,6 +1056,8 @@ ul, ol { margin: 0; padding: 0; }
 .field input:hover, .field textarea:hover { border-color: var(--color-olive-text); }
 .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-accent); }
 .form .btn { justify-self: start; }
+.form__note { margin: 0; max-width: 60ch; font-size: var(--fs-small); color: var(--color-text-muted); }
+.form__note a { color: var(--color-accent); }
 .form__status { margin: 0; min-height: 1.6em; }
 .form__status.is-ok { color: var(--color-olive-text); }
 .form__status.is-error { color: var(--color-red-text); }

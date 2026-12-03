@@ -444,7 +444,10 @@
         </div>
 
         <!-- FormSubmit.co delivers the message straight to the address below (no account).
-             The very first message triggers a one-time activation e-mail to that address. -->
+             The very first message triggers a one-time activation e-mail to that address.
+             After activation, FormSubmit also gives a random alias (formsubmit.co/<alias>);
+             it can replace the e-mail in "action" so the address is not in the form markup.
+             Low priority: the address is public anyway in the mailto links on this page. -->
         <form class="form" action="https://formsubmit.co/booking@n3odkaz.sk" method="POST" data-form>
           <input type="hidden" name="_subject" value="Nová správa z webu n3odkaz.sk">
           <input type="hidden" name="_template" value="table">
@@ -464,6 +467,7 @@
             <textarea id="f-msg" name="message" rows="6" required placeholder="Dátum, miesto, typ podujatia a ktorá zostava vás zaujíma"></textarea>
           </div>
           <button class="btn btn--primary" type="submit">Odoslať správu</button>
+          <p class="form__note">Údaje z formulára použijeme len na odpoveď na vašu požiadavku. Formulár doručuje služba FormSubmit (formsubmit.co). Viac v <a href="ochrana-udajov.html">ochrane osobných údajov</a>.</p>
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
