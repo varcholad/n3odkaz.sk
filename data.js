@@ -9,8 +9,9 @@ window.N3O_RELEASES = [
     type: 'Singel',
     date: '2026-08-01',
     cover: 'assets/covers/fajny-den.jpg',
+    coverSmall: 'assets/covers/fajny-den-256.jpg',
     links: {
-      spotify: 'https://open.spotify.com/artist/3KszvdpBWXY6eT0gAk2Ckx',
+      spotify: 'https://open.spotify.com/track/2QeV0WAC0dLWMyWxdA8Nq9',
       apple: 'https://music.apple.com/sk/album/fajn%C3%BD-de%C5%88-single/6802397857',
       deezer: 'https://www.deezer.com/album/1056421212',
       youtube: 'https://www.youtube.com/watch?v=tODRWxyA9PE'
@@ -26,6 +27,7 @@ window.N3O_RELEASES = [
     type: 'Album',
     date: '2019-08-09',
     cover: 'assets/covers/v-pohybe.jpg',
+    coverSmall: 'assets/covers/v-pohybe-256.jpg',
     links: {
       spotify: 'https://open.spotify.com/album/1BSWAfxgeM2b8MdhoAePQm',
       apple: 'https://music.apple.com/sk/album/v-pohybe/1477886973',
@@ -33,7 +35,9 @@ window.N3O_RELEASES = [
       youtube: 'https://www.youtube.com/watch?v=RlNQVH90u7w'
     },
     tracks: [
-      { title: 'Vitaj', duration: 183, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0d/bb/8d/0dbb8d58-5154-4b97-8a86-279532bd42c9/mzaf_11327826546704425854.plus.aac.p.m4a' },
+      // introStart: second in the 30 s preview where "Tak vitaj, toto je N3odkaz" begins (word at 6.2 s);
+      // the page plays this from there when a visitor starts moving on the first screen.
+      { title: 'Vitaj', duration: 183, introStart: 5.8, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0d/bb/8d/0dbb8d58-5154-4b97-8a86-279532bd42c9/mzaf_11327826546704425854.plus.aac.p.m4a' },
       { title: 'Úvod (Na Slovensku)', duration: 82, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a3/36/06/a3360613-4e11-5b11-3a9d-64e008865318/mzaf_2415493693299549993.plus.aac.p.m4a' },
       { title: 'Na Slovensku', duration: 203, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/76/21/38/762138b0-d18e-b3f0-957c-2c82433a7d87/mzaf_7158819102588699528.plus.aac.p.m4a' },
       { title: 'Čakám Ťa Tu', duration: 276, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/75/35/71/75357196-5fe2-cd78-5994-2cbc64b465b4/mzaf_2808945830230736388.plus.aac.p.m4a' },
@@ -55,6 +59,7 @@ window.N3O_RELEASES = [
     type: 'Album',
     date: '2014-10-18',
     cover: 'assets/covers/vnimaj-to-svetlo.jpg',
+    coverSmall: 'assets/covers/vnimaj-to-svetlo-256.jpg',
     links: {
       spotify: 'https://open.spotify.com/playlist/3LN5WrXfudtRX6bO3xlany',
       apple: 'https://music.apple.com/sk/album/vn%C3%ADmaj-to-svetlo/931437787',
