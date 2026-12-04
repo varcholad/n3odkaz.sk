@@ -21,7 +21,6 @@
   <link rel="apple-touch-icon" href="assets/img/logo-n3o-192.png">
 
   <link rel="preload" href="assets/fonts/alegreya-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/fatboy-slim-bltc.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
@@ -116,14 +115,17 @@
       <div class="container hero__grid">
         <div class="hero__intro">
           <h1 class="hero__title" id="hero-title">
-            <img class="hero__logo" src="assets/img/logo-n3o-512.png" width="512" height="512" alt="N3O"><span class="visually-hidden"> – slovenské reggae a world music</span>
+            <span class="logo-viz" data-viz>
+              <img class="hero__logo" src="assets/img/logo-n3o-512.png" width="512" height="512" alt="N3O">
+            </span><span class="visually-hidden"> – slovenské reggae a world music</span>
           </h1>
           <p class="hero__lead">Slovenské reggae s uvedomelým odkazom. Živá hudba, čo ťa rozvlní do pohody.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#hudba">Vypočuť tvorbu</a>
             <a class="btn btn--secondary" href="#kontakt">Booking</a>
           </div>
-          <ul class="social" aria-label="N3O na sociálnych sieťach">
+          <p class="social-label" id="hero-follow">Sleduj nás</p>
+          <ul class="social" aria-labelledby="hero-follow">
             <li><a href="https://www.facebook.com/N3Omuzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg><span class="visually-hidden">Facebook</span></a></li>
             <li><a href="https://www.instagram.com/n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="visually-hidden">Instagram</span></a></li>
             <li><a href="https://www.youtube.com/@n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span class="visually-hidden">YouTube</span></a></li>
@@ -188,7 +190,9 @@
             <ol class="tracks" data-tracks></ol>
           </div>
 
-          <audio preload="none" data-audio></audio>
+          <!-- crossorigin: the Apple preview CDN sends "Access-Control-Allow-Origin: *",
+               which lets the logo visualiser read the audio levels (Web Audio). -->
+          <audio preload="none" crossorigin="anonymous" data-audio></audio>
         </div>
       </div>
     </section>
@@ -261,7 +265,6 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" id="video-title">Videoklipy a live</h2>
-          <p class="section-sub">Oficiálne klipy, live session a krátke zábery zo skúšok a koncertov.</p>
         </div>
 
         <div class="videos">
@@ -273,7 +276,6 @@
             <figcaption>
               <p class="label">Najnovší singel · 2026</p>
               <h3 class="video__title">Fajný Deň</h3>
-              <p>Oslava jednoduchého dobrého dňa.</p>
             </figcaption>
           </figure>
 
@@ -285,7 +287,6 @@
             <figcaption>
               <p class="label">Album V Pohybe · 2019</p>
               <h3 class="video__title">Sila v koreni</h3>
-              <p>Spojenie tradície a plnej živej reggae kapely. Skladba o tom, odkiaľ prichádzame a kam smerujeme.</p>
             </figcaption>
           </figure>
 
@@ -297,7 +298,6 @@
             <figcaption>
               <p class="label">Live session</p>
               <h3 class="video__title">Vitaj (naživo)</h3>
-              <p>Úvodná skladba albumu V Pohybe, naživo.</p>
             </figcaption>
           </figure>
         </div>
@@ -377,7 +377,7 @@
             <a class="gigs__cta-link" href="#kontakt">Napísať kvôli bookingu</a>
           </div>
 
-          <h3 class="gigs__title">Odohrané v roku 2026</h3>
+          <h3 class="gigs__title">Posledné odohrané</h3>
           <ul class="gigs">
             <li class="gig">
               <time class="gig__date" datetime="2026-09-11">11. 9.</time>
@@ -448,7 +448,9 @@
              After activation, FormSubmit also gives a random alias (formsubmit.co/<alias>);
              it can replace the e-mail in "action" so the address is not in the form markup.
              Low priority: the address is public anyway in the mailto links on this page. -->
-        <form class="form" action="https://formsubmit.co/booking@n3odkaz.sk" method="POST" data-form>
+        <form class="form" action="https://formsubmit.co/booking@n3odkaz.sk" method="POST" data-form
+              data-ok="Ďakujeme, správa je odoslaná. Ozveme sa čo najskôr."
+              data-error="Správu sa nepodarilo odoslať. Napíšte nám prosím priamo na booking@n3odkaz.sk.">
           <input type="hidden" name="_subject" value="Nová správa z webu n3odkaz.sk">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -472,7 +474,56 @@
         </form>
       </div>
     </section>
+
+    <!-- FOLLOW / SUBSCRIBE -->
+    <section class="section section--alt" id="odber" aria-labelledby="odber-title">
+      <div class="container follow">
+        <div class="follow__social">
+          <h2 class="section-title" id="odber-title">Sleduj / Odoberaj</h2>
+          <p class="section-sub">Nové pesničky, klipy a koncerty sa dozvieš ako prvý.</p>
+          <ul class="social social--labeled" aria-label="N3O na sociálnych sieťach">
+            <li><a href="https://www.facebook.com/N3Omuzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg><span>Facebook</span></a></li>
+            <li><a href="https://www.instagram.com/n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></a></li>
+            <li><a href="https://www.youtube.com/@n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube</span></a></li>
+            <li><a href="https://www.tiktok.com/@n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a></li>
+            <li><a href="https://open.spotify.com/artist/3KszvdpBWXY6eT0gAk2Ckx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg><span>Spotify</span></a></li>
+            <li><a href="https://music.apple.com/sk/artist/n3o/1477885653" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-applemusic"/></svg><span>Apple Music</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter sign-up: FormSubmit sends each sign-up as an e-mail to info@n3odkaz.sk
+             (same one-time activation as the booking form). The owner keeps the list by hand.
+             To switch to a newsletter service later (MailerLite, Brevo, Mailchimp), replace
+             "action" with the service's form URL and keep the field name "email". -->
+        <form class="form form--subscribe" action="https://formsubmit.co/info@n3odkaz.sk" method="POST" data-form
+              data-ok="Hotovo, odber noviniek je zapnutý. Ďakujeme!"
+              data-error="Prihlásenie sa nepodarilo. Napíš nám prosím na info@n3odkaz.sk.">
+          <h3 class="form__title">Odoberaj novinky e-mailom</h3>
+          <input type="hidden" name="_subject" value="Nový odber noviniek z webu n3odkaz.sk">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://www.n3odkaz.sk/#odber">
+          <input type="hidden" name="odber" value="Chcem dostávať novinky N3O">
+          <input class="visually-hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field">
+            <label for="s-email">Tvoj e-mail</label>
+            <div class="subscribe__row">
+              <input id="s-email" name="email" type="email" autocomplete="email" required>
+              <button class="btn btn--primary" type="submit">Odoberať</button>
+            </div>
+          </div>
+          <p class="form__note">Posielame len novinky o hudbe a koncertoch. Odhlásiť sa môžeš kedykoľvek, stačí odpovedať na ktorýkoľvek e-mail. Viac v <a href="ochrana-udajov.html">ochrane osobných údajov</a>.</p>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <!-- Small play/pause control, shown while music plays and the player is out of view -->
+  <button class="mini-player" type="button" data-mini-player hidden>
+    <svg aria-hidden="true"><use href="#i-pause"/></svg>
+    <span class="mini-player__text"><span class="mini-player__state">Pozastaviť</span> <span class="mini-player__title"></span></span>
+  </button>
 
   <footer class="site-footer">
     <div class="stripe" aria-hidden="true"></div>
@@ -481,14 +532,17 @@
         <img class="site-footer__logo" src="assets/img/logo-n3o-96.png" width="64" height="64" alt="N3O">
         <span class="brand__slogan"><span class="w-olive">Muzika</span> <span class="w-gold">pre</span> <span class="w-red">Teba</span></span>
       </div>
-      <ul class="social" aria-label="N3O na sociálnych sieťach">
-        <li><a href="https://www.facebook.com/N3Omuzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg><span class="visually-hidden">Facebook</span></a></li>
-        <li><a href="https://www.instagram.com/n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="visually-hidden">Instagram</span></a></li>
-        <li><a href="https://www.youtube.com/@n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span class="visually-hidden">YouTube</span></a></li>
-        <li><a href="https://www.tiktok.com/@n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span class="visually-hidden">TikTok</span></a></li>
-        <li><a href="https://open.spotify.com/artist/3KszvdpBWXY6eT0gAk2Ckx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg><span class="visually-hidden">Spotify</span></a></li>
-        <li><a href="https://music.apple.com/sk/artist/n3o/1477885653" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-applemusic"/></svg><span class="visually-hidden">Apple Music</span></a></li>
-      </ul>
+      <div class="site-footer__follow">
+        <p class="social-label" id="footer-follow">Sleduj nás</p>
+        <ul class="social" aria-labelledby="footer-follow">
+          <li><a href="https://www.facebook.com/N3Omuzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg><span class="visually-hidden">Facebook</span></a></li>
+          <li><a href="https://www.instagram.com/n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="visually-hidden">Instagram</span></a></li>
+          <li><a href="https://www.youtube.com/@n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span class="visually-hidden">YouTube</span></a></li>
+          <li><a href="https://www.tiktok.com/@n3o_muzika" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span class="visually-hidden">TikTok</span></a></li>
+          <li><a href="https://open.spotify.com/artist/3KszvdpBWXY6eT0gAk2Ckx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg><span class="visually-hidden">Spotify</span></a></li>
+          <li><a href="https://music.apple.com/sk/artist/n3o/1477885653" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-applemusic"/></svg><span class="visually-hidden">Apple Music</span></a></li>
+        </ul>
+      </div>
       <p class="site-footer__copy">© 2026 N3O</p>
       <a class="site-footer__top" href="#top">Späť hore</a>
     </div>

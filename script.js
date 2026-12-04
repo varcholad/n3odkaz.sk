@@ -167,9 +167,9 @@
     }
   }
 
-  /* ---------- Contact form (Formspree, no page reload) ---------- */
-  const form = document.querySelector('[data-form]');
-  if (form && window.fetch) {
+  /* ---------- Forms: booking + newsletter (FormSubmit AJAX, no page reload) ---------- */
+  document.querySelectorAll('[data-form]').forEach((form) => {
+    if (!window.fetch) return;
     const status = form.querySelector('[data-form-status]');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -185,15 +185,15 @@
         if (String(data.success) !== 'true') throw new Error(data.message || 'not sent');
         form.reset();
         status.classList.add('is-ok');
-        status.textContent = 'Ďakujeme, správa je odoslaná. Ozveme sa čo najskôr.';
+        status.textContent = form.dataset.ok;
       } catch (err) {
         status.classList.add('is-error');
-        status.textContent = 'Správu sa nepodarilo odoslať. Napíšte nám prosím priamo na booking@n3odkaz.sk.';
+        status.textContent = form.dataset.error;
       } finally {
         submit.disabled = false;
       }
     });
-  }
+  });
 
   /* ==========================================================================
      Music player
@@ -451,4 +451,198 @@
   const startAt = Math.max(0, releases.findIndex((r) => r.id === 'v-pohybe'));
   rel = -1;
   loadRelease(startAt, 0, false);
+
+  /* ==========================================================================
+     Logo visualiser: three wavy rings (olive, gold, red) around the hero logo
+     follow the bass, mids and highs of whatever the player is playing.
+     ========================================================================== */
+  const vizWrap = document.querySelector('[data-viz]');
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let actx = null;
+  let analyser = null;
+  let bins = null;
+
+  // Route the <audio> through an analyser. Only once the AudioContext really runs:
+  // an element connected to a suspended context would play silently.
+  async function connectAnalyser() {
+    if (analyser || !AC || !vizWrap || reduceMotion.matches) return;
+    try {
+      actx = actx || new AC();
+      if (actx.state !== 'running') {
+        await Promise.race([actx.resume(), new Promise((r) => setTimeout(r, 300))]);
+      }
+      if (actx.state !== 'running' || analyser) return;
+      const src = actx.createMediaElementSource(audio);
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.8;
+      src.connect(analyser);
+      analyser.connect(actx.destination);
+      bins = new Uint8Array(analyser.frequencyBinCount);
+    } catch (err) {
+      analyser = null; // visualiser is optional; the music keeps playing
+    }
+  }
+
+  if (vizWrap && AC) {
+    const logo = vizWrap.querySelector('img');
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    vizWrap.prepend(canvas);
+    const g = canvas.getContext('2d');
+    const css = getComputedStyle(document.documentElement);
+    const RINGS = [
+      { color: css.getPropertyValue('--color-olive-text').trim() || '#a8b27a', from: 1, to: 6, r: 1.03, k: 5, speed: 0.9 },
+      { color: css.getPropertyValue('--color-accent').trim() || '#c9a24c', from: 6, to: 24, r: 1.08, k: 7, speed: -1.2 },
+      { color: css.getPropertyValue('--color-red-text').trim() || '#e0604a', from: 24, to: 64, r: 1.13, k: 9, speed: 1.6 },
+    ];
+    const levels = RINGS.map(() => 0);
+    let raf = 0;
+    let size = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      size = canvas.clientWidth;
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    window.addEventListener('resize', resize);
+
+    const band = (from, to) => {
+      let sum = 0;
+      for (let i = from; i < to; i++) sum += bins[i];
+      return sum / ((to - from) * 255);
+    };
+
+    const frame = (now) => {
+      raf = 0;
+      if (!size) resize();
+      const playing = !audio.paused && analyser;
+      if (playing) analyser.getByteFrequencyData(bins);
+      let alive = false;
+      RINGS.forEach((ring, i) => {
+        const target = playing ? Math.min(1, band(ring.from, ring.to) * 1.6) : 0;
+        levels[i] += (target - levels[i]) * (target > levels[i] ? 0.5 : 0.12);
+        if (levels[i] > 0.004) alive = true;
+      });
+
+      const c = size / 2;
+      const logoR = size / 1.44 / 2; // canvas is 144 % of the logo box
+      const t = now / 1000;
+      g.clearRect(0, 0, size, size);
+      g.lineWidth = Math.max(1.5, size / 160);
+      RINGS.forEach((ring, i) => {
+        const lvl = levels[i];
+        const amp = logoR * 0.07 * lvl; // max reach 1.27 × logo radius, clear of the text below
+        g.beginPath();
+        for (let s = 0; s <= 180; s++) {
+          const a = (s / 180) * Math.PI * 2;
+          const wave = Math.sin(a * ring.k + t * ring.speed * 2) * 0.6 + Math.sin(a * (ring.k - 2) - t * ring.speed) * 0.4;
+          const rr = logoR * ring.r + amp * (1 + wave);
+          const x = c + Math.cos(a) * rr;
+          const y = c + Math.sin(a) * rr;
+          if (s) g.lineTo(x, y); else g.moveTo(x, y);
+        }
+        g.strokeStyle = ring.color;
+        g.globalAlpha = Math.min(1, 0.25 + lvl * 1.5);
+        g.stroke();
+      });
+      g.globalAlpha = 1;
+      logo.style.transform = `scale(${1 + levels[0] * 0.04}) rotate(${Math.sin(t * 1.3) * levels[1] * 3}deg)`;
+
+      vizWrap.classList.toggle('is-live', alive || !audio.paused);
+      if (alive || !audio.paused) raf = requestAnimationFrame(frame);
+      else logo.style.transform = '';
+    };
+    const kick = () => { if (!raf && !reduceMotion.matches) raf = requestAnimationFrame(frame); };
+
+    audio.addEventListener('play', () => { connectAnalyser().then(kick); });
+    audio.addEventListener('pause', kick);
+    // If the music started without a gesture, the analyser can join on the first one.
+    window.addEventListener('pointerdown', () => {
+      if (!analyser && !audio.paused) connectAnalyser().then(kick);
+    }, { passive: true });
+  }
+
+  /* ---------- Mini player: pause/play while the main player is off screen ---------- */
+  const mini = document.querySelector('[data-mini-player]');
+  if (mini) {
+    let started = false;
+    let playerVisible = true;
+    const sync = () => {
+      const on = !audio.paused;
+      mini.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play');
+      mini.querySelector('.mini-player__state').textContent = on ? 'Pozastaviť' : 'Prehrať';
+      mini.querySelector('.mini-player__title').textContent = current().tracks[idx]?.title || '';
+      mini.hidden = !started || playerVisible;
+    };
+    audio.addEventListener('play', () => { started = true; sync(); });
+    audio.addEventListener('pause', sync);
+    audio.addEventListener('loadstart', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        playerVisible = entries[0].isIntersecting;
+        sync();
+      }).observe(root);
+    } else {
+      playerVisible = false;
+    }
+    mini.addEventListener('click', () => (audio.paused ? play() : audio.pause()));
+  }
+
+  /* ==========================================================================
+     Intro: when a visitor starts moving / scrolling on the first screen, play
+     "Vitaj" from the first verse ("tak Vitaj, toto je N3odkaz").
+     Browsers only allow sound after a real gesture (click, tap, key). Mouse
+     movement and scrolling are not gestures, so the first attempt may be
+     refused; then the intro starts on the visitor's first click, tap or key.
+     Once per browser session; never after the visitor used a player control.
+     ========================================================================== */
+  const hero = document.getElementById('top');
+  const introRel = releases.findIndex((r) => r.id === 'v-pohybe');
+  const introTrack = introRel >= 0 ? releases[introRel].tracks[0] : null;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  let introState = 'idle'; // idle | trying | blocked | done
+  try { if (sessionStorage.getItem('n3o-intro') === 'done') introState = 'done'; } catch (e) { /* storage off */ }
+  if (!hero || !introTrack || saveData) introState = 'done';
+
+  const SOFT = ['scroll', 'wheel', 'touchstart', 'mousemove'];
+  const GESTURE = ['pointerdown', 'keydown', 'touchend'];
+  const CONTROLS = '[data-player], [data-play-release], [data-yt], [data-short], [data-mini-player], .video__play';
+
+  const finishIntro = () => {
+    introState = 'done';
+    try { sessionStorage.setItem('n3o-intro', 'done'); } catch (e) { /* storage off */ }
+    SOFT.forEach((t) => window.removeEventListener(t, onIntent, true));
+    GESTURE.forEach((t) => window.removeEventListener(t, onIntent, true));
+  };
+
+  function startIntro() {
+    introState = 'trying';
+    if (rel !== introRel || idx !== 0) loadRelease(introRel, 0, false);
+    const at = introTrack.introStart || 0;
+    const seekTo = () => { try { audio.currentTime = at; } catch (e) { /* not seekable yet */ } };
+    if (audio.readyState >= 1) seekTo(); else audio.addEventListener('loadedmetadata', seekTo, { once: true });
+    const p = audio.play();
+    if (!p || !p.then) { finishIntro(); return; }
+    p.then(finishIntro).catch(() => { introState = 'blocked'; setPlaying(false); });
+  }
+
+  function onIntent(e) {
+    if (introState === 'done' || introState === 'trying') return;
+    // The visitor went for a player or video control: leave the music choice to them.
+    if (e.target && e.target.closest && e.target.closest(CONTROLS)) { finishIntro(); return; }
+    if (!audio.paused) { finishIntro(); return; }
+    const isGesture = GESTURE.includes(e.type);
+    if (introState === 'blocked' && !isGesture) return;
+    if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Escape' || e.altKey || e.ctrlKey || e.metaKey)) return;
+    if (hero.getBoundingClientRect().bottom <= 0 && introState === 'idle') return; // only from the first screen
+    startIntro();
+  }
+
+  if (introState !== 'done') {
+    SOFT.forEach((t) => window.addEventListener(t, onIntent, { capture: true, passive: true }));
+    GESTURE.forEach((t) => window.addEventListener(t, onIntent, { capture: true, passive: true }));
+  }
 })();
