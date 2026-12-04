@@ -491,11 +491,16 @@
           </ul>
         </div>
 
-        <!-- Newsletter sign-up: FormSubmit sends each sign-up as an e-mail to info@n3odkaz.sk
-             (same one-time activation as the booking form). The owner keeps the list by hand.
-             To switch to a newsletter service later (MailerLite, Brevo, Mailchimp), replace
-             "action" with the service's form URL and keep the field name "email". -->
+        <!-- Newsletter sign-up. Two modes, switched by the two data-listmonk-* attributes:
+             1) listmonk (open source newsletter app, self-hosted; setup in _docs/newsletter.md):
+                fill data-listmonk-url (e.g. https://novinky.n3odkaz.sk) and data-listmonk-list
+                (the list UUID). Addresses are stored in listmonk, with double opt-in and unsubscribe links.
+             2) While both are empty: FormSubmit sends each sign-up as an e-mail to info@n3odkaz.sk. -->
+        <!-- TODO: listmonk URL a UUID zoznamu po nasadení (_docs/newsletter.md) -->
         <form class="form form--subscribe" action="https://formsubmit.co/info@n3odkaz.sk" method="POST" data-form
+              data-listmonk-url=""
+              data-listmonk-list=""
+              data-ok-listmonk="Skoro hotovo! Poslali sme ti e-mail, odber potvrď kliknutím na odkaz v ňom."
               data-ok="Hotovo, odber noviniek je zapnutý. Ďakujeme!"
               data-error="Prihlásenie sa nepodarilo. Napíš nám prosím na info@n3odkaz.sk.">
           <h3 class="form__title">Odoberaj novinky e-mailom</h3>

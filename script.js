@@ -178,6 +178,22 @@
       status.className = 'form__status';
       status.textContent = 'Odosielam…';
       try {
+        // Newsletter via listmonk (open source, self-hosted), once its address and list are set.
+        const lmUrl = (form.dataset.listmonkUrl || '').replace(/\/+$/, '');
+        const lmList = form.dataset.listmonkList || '';
+        if (lmUrl && lmList) {
+          const honey = form.querySelector('[name="_honey"]');
+          if (!honey || !honey.value) {
+            const body = new URLSearchParams({ email: form.elements.email.value.trim(), l: lmList });
+            // A form-encoded POST needs no CORS preflight; "no-cors" delivers it even though
+            // the answer stays unreadable. listmonk then sends its double opt-in e-mail.
+            await fetch(`${lmUrl}/api/public/subscription`, { method: 'POST', mode: 'no-cors', body });
+          }
+          form.reset();
+          status.classList.add('is-ok');
+          status.textContent = form.dataset.okListmonk || form.dataset.ok;
+          return;
+        }
         const endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(res.status);
