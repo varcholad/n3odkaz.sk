@@ -168,6 +168,17 @@
   }
 
   /* ---------- Forms: booking + newsletter (FormSubmit AJAX, no page reload) ---------- */
+  // Fallback when the form service is down: a mailto link with the filled-in values,
+  // addressed to the same mailbox as the form.
+  const mailtoFor = (form) => {
+    const address = form.action.split('/').pop();
+    const lines = [...form.elements]
+      .filter((el) => el.name && !el.name.startsWith('_') && el.value.trim())
+      .map((el) => (el.labels && el.labels.length ? `${el.labels[0].textContent.trim()}: ` : '') + el.value.trim());
+    const body = lines.join('\n').replace(/\r?\n/g, '\r\n');
+    return `mailto:${address}?subject=${encodeURIComponent(form.elements._subject.value)}&body=${encodeURIComponent(body)}`;
+  };
+
   document.querySelectorAll('[data-form]').forEach((form) => {
     if (!window.fetch) return;
     const status = form.querySelector('[data-form-status]');
@@ -204,7 +215,11 @@
         status.textContent = form.dataset.ok;
       } catch (err) {
         status.classList.add('is-error');
-        status.textContent = form.dataset.error;
+        status.textContent = `${form.dataset.error} `;
+        const link = document.createElement('a');
+        link.href = mailtoFor(form);
+        link.textContent = 'Otvoriť pripravený e-mail';
+        status.append(link);
       } finally {
         submit.disabled = false;
       }

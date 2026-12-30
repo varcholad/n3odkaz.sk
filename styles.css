@@ -1133,6 +1133,7 @@ ul, ol { margin: 0; padding: 0; }
 .form__status { margin: 0; min-height: 1.6em; }
 .form__status.is-ok { color: var(--color-olive-text); }
 .form__status.is-error { color: var(--color-red-text); }
+.form__status a { color: var(--color-accent); }
 
 /* ---------- Follow / subscribe ---------- */
 .follow { display: grid; gap: var(--space-7); align-items: start; }
